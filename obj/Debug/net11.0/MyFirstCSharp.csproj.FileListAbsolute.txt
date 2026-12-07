@@ -1,0 +1,16 @@
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\MyFirstCSharp\bin\Debug\net11.0\MyFirstCSharp.exe
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\MyFirstCSharp\bin\Debug\net11.0\MyFirstCSharp.deps.json
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\MyFirstCSharp\bin\Debug\net11.0\MyFirstCSharp.runtimeconfig.json
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\MyFirstCSharp\bin\Debug\net11.0\MyFirstCSharp.runtimeconfig.dev.json
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\MyFirstCSharp\bin\Debug\net11.0\MyFirstCSharp.dll
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\MyFirstCSharp\bin\Debug\net11.0\MyFirstCSharp.pdb
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\MyFirstCSharp\obj\Debug\net11.0\MyFirstCSharp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\MyFirstCSharp\obj\Debug\net11.0\MyFirstCSharp.AssemblyInfoInputs.cache
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\MyFirstCSharp\obj\Debug\net11.0\MyFirstCSharp.AssemblyInfo.cs
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\MyFirstCSharp\obj\Debug\net11.0\MyFirstCSharp.csproj.CoreCompileInputs.cache
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\MyFirstCSharp\obj\Debug\net11.0\MyFirstCSharp.dll
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\MyFirstCSharp\obj\Debug\net11.0\refint\MyFirstCSharp.dll
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\MyFirstCSharp\obj\Debug\net11.0\MyFirstCSharp.pdb
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\MyFirstCSharp\obj\Debug\net11.0\MyFirstCSharp.genruntimeconfig.cache
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\MyFirstCSharp\obj\Debug\net11.0\ref\MyFirstCSharp.dll
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\MyFirstCSharp\obj\Debug\net11.0\MyFirstC.ACFC1B63.Up2Date
