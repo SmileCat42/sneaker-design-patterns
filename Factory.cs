@@ -1,13 +1,30 @@
 ﻿using System;
 
-abstract class Building
+class Sneaker
 {
+    float size;
+    bool gender;
+    public float getSize()
+    {
+        return this.size;
+    }
+    public string getGender()
+    {
+        if(this.gender == 1)
+        {
+            return "Male";
+        }
+        else
+        {
+            return "Female";
+        }
+    }
     public abstract string Location();
     public abstract string Color();
     public abstract string getName();
 }
 
-class SCO : Building
+class Running : Sneaker
 {
     public override string Location()
     {
@@ -23,7 +40,7 @@ class SCO : Building
     }
 }
 
-class VKB : Building
+class Casual : Sneaker
 {
     public override string Location()
     {
@@ -39,7 +56,7 @@ class VKB : Building
     }
 }
 
-class SKB : Building
+class Soccer : Sneaker
 {
     public override string Location()
     {

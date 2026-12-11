@@ -23,7 +23,7 @@ abstract class Sneaker
             return "Female";
         }
     }
-    public string detail(){
+    public virtual string detail(){
         string result = "";
         result += "\n1. Sneaker size "+getSize()+" US, "+getGender();
         result += "\n2. "+wear();
@@ -240,22 +240,42 @@ class NewBalanceFactory : SneakerFactory
     }
 }
 
-
-
-class AbstractFactory
+class Client
 {
-    static public void Client(SneakerFactory factory)
+    // Attribute ของ Client
+    private SneakerFactory factory;
+
+    // Constructor รับ Factory เข้ามาเก็บไว้
+    public Client(SneakerFactory factory)
+    {
+        this.factory = factory;
+    }
+
+    public void Process()
     {
         Running sneaker1 = factory.createRunning();
         Casual sneaker2 = factory.createCasual();
         Soccer sneaker3 = factory.createSoccer();
-        Console.WriteLine("\nRunning Process..."+ sneaker1.detail()+"\n3. "+ sneaker1.run());
-        Console.WriteLine("\nCausal Process..."+ sneaker2.detail()+"\n3. "+ sneaker2.walk());
-        Console.WriteLine("\nSoccer Process..."+ sneaker3.detail()+"\n3. "+ sneaker3.playFootball());
+
+        Console.WriteLine("\nRunning Process..."
+            + sneaker1.detail() + "\n3. " + sneaker1.run());
+
+        Console.WriteLine("\nCasual Process..."
+            + sneaker2.detail() + "\n3. " + sneaker2.walk());
+
+        Console.WriteLine("\nSoccer Process..."
+            + sneaker3.detail() + "\n3. " + sneaker3.playFootball());
     }
+}
+
+class AbstractFactory
+{
     static public void run()
     {
-        SneakerFactory fac1 = new AdidasFactory(39,false);
-        Client(fac1);
+        Client client = new Client(
+            new AdidasFactory(39, false)
+        );
+
+        client.Process();
     }
 }

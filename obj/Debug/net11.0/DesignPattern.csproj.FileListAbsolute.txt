@@ -1,0 +1,17 @@
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\DesignPattern\bin\Debug\net11.0\DesignPattern.exe
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\DesignPattern\bin\Debug\net11.0\DesignPattern.deps.json
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\DesignPattern\bin\Debug\net11.0\DesignPattern.runtimeconfig.json
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\DesignPattern\bin\Debug\net11.0\DesignPattern.runtimeconfig.dev.json
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\DesignPattern\bin\Debug\net11.0\DesignPattern.dll
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\DesignPattern\bin\Debug\net11.0\DesignPattern.pdb
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\DesignPattern\obj\Debug\net11.0\DesignPattern.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\DesignPattern\obj\Debug\net11.0\DesignPattern.AssemblyInfoInputs.cache
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\DesignPattern\obj\Debug\net11.0\DesignPattern.AssemblyInfo.cs
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\DesignPattern\obj\Debug\net11.0\DesignPattern.csproj.CoreCompileInputs.cache
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\DesignPattern\obj\Debug\net11.0\DesignPattern.sourcelink.json
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\DesignPattern\obj\Debug\net11.0\DesignPattern.dll
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\DesignPattern\obj\Debug\net11.0\refint\DesignPattern.dll
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\DesignPattern\obj\Debug\net11.0\DesignPattern.pdb
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\DesignPattern\obj\Debug\net11.0\DesignPattern.genruntimeconfig.cache
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\DesignPattern\obj\Debug\net11.0\ref\DesignPattern.dll
+C:\Users\Windows10\OneDrive\เอกสาร\COS4311 Pattern\DesignPattern\obj\Debug\net11.0\DesignPa.1DA76DC1.Up2Date
