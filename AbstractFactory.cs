@@ -1,3 +1,5 @@
+namespace AbstractFactoryPattern
+{
 using System;
 
 abstract class Sneaker
@@ -278,4 +280,5 @@ class AbstractFactory
 
         client.Process();
     }
+}
 }

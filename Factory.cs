@@ -1,16 +1,27 @@
-﻿using System;
+﻿namespace FactoryMethodPattern
+{
 
-class Sneaker
+using System;
+    using System.Drawing;
+
+    abstract class Sneaker
 {
     float size;
     bool gender;
+
+    public Sneaker(float a, bool b)
+    {
+        this.size =a;
+        this.gender=b;
+
+    }
     public float getSize()
     {
         return this.size;
     }
     public string getGender()
     {
-        if(this.gender == 1)
+        if(this.gender == true)
         {
             return "Male";
         }
@@ -19,113 +30,97 @@ class Sneaker
             return "Female";
         }
     }
-    public abstract string Location();
-    public abstract string Color();
-    public abstract string getName();
+    public abstract string wear();
 }
 
 class Running : Sneaker
 {
-    public override string Location()
+    public Running(float a, bool b) : base(a, b)
     {
-        return "Behide the roundabout and Faculty of Humanities";
     }
-    public override string Color()
+    public override string wear()
     {
-        return "Green Building";
-    }
-    public override string getName()
-    {
-        return "Faculty of Science ";
+        return "Wear Running Sneaker";
     }
 }
 
 class Casual : Sneaker
 {
-    public override string Location()
+    public Casual(float a, bool b) : base(a, b)
     {
-        return "The left of roundabout and Auditorium";
     }
-    public override string Color()
+    public override string wear()
     {
-        return "Blue Building";   
-    }
-    public override string getName()
-    {
-        return "VKB";
+        return "Wear Casual Sneaker";
     }
 }
 
 class Soccer : Sneaker
 {
-    public override string Location()
+    public Soccer(float a, bool b) : base(a, b)
     {
-        return "The next of TCB";
     }
-    public override string Color()
+    public override string wear()
     {
-        return "Cream Building";
-    }
-    public override string getName()
-    {
-        return "SKB";
+        return "Wear Soccer Shoe";
     }
 }
 
-abstract class AskBuilding
+abstract class ActiveSneaker
 {   
-    public string ask()
+    public string play(float a, bool b)
     {
-        Building building = getBuilding();
-        string result = "Asking Building.....\n";
-        result += building.Location() + "\n + ";
-        result += building.Color() + "\n = ";
-        result += building.getName() + "\n";
+        Sneaker sneaker = getSneaker(a,b);
+        string result = "Process sneaker.....\n";
+        result += "1. Size: "+ sneaker.getSize() + " US, For " + sneaker.getGender() + "\n";
+        result += "2. "+ sneaker.wear() + "\n";
+        result += "3. Complete!\n";
         return result;
     }
-    public abstract Building getBuilding();
+    public abstract Sneaker getSneaker(float a, bool b);
 }
 
-class AskSCO : AskBuilding
+class ActiveRunning : ActiveSneaker
 {
-    public override Building getBuilding()
+    public override Sneaker getSneaker(float a, bool b)
     {
-        return new SCO();
+        return new Running(a,b);
     }
 }
 
-class AskVKB : AskBuilding
+class ActiveCasual : ActiveSneaker
 {
-    public override Building getBuilding()
+    public override Sneaker getSneaker(float a, bool b)
     {
-        return new VKB();
+        return new Casual(a,b);
     }
 }
 
-class AskSKB : AskBuilding
+class ActiveSoccer : ActiveSneaker
 {
-    public override Building getBuilding()
+    public override Sneaker getSneaker(float a, bool b)
     {
-        return new SKB();
+        return new Soccer(a,b);
     }
 }
 
 class Factory
 {
-    static void visitor(AskBuilding obj1)
+    static void client(ActiveSneaker obj1, float a, bool b)
     {
-        Console.WriteLine(obj1.ask());
+        Console.WriteLine(obj1.play(a,b));
     }
 
-    static void run()
+    public static void run()
     {
-        AskBuilding building1 = new AskSCO();
-        visitor(building1);
+        ActiveSneaker sneaker1 = new ActiveRunning();
+        client(sneaker1,41,true);
 
-        AskBuilding building2 = new AskVKB();
-        visitor(building2);
+        ActiveSneaker sneaker2 = new ActiveCasual();
+        client(sneaker2,38,false);
 
-        AskBuilding building3 = new AskSKB();
-        visitor(building3);
+        ActiveSneaker sneaker3 = new ActiveSoccer();
+        client(sneaker3,43,true);
     }
+}
 }

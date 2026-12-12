@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\Users\\Windows10\\OneDrive\\เอกสาร\\COS4311 Pattern\\DesignPattern\\DesignPattern.csproj": {}
+    "G:\\COS4311 Pattern\\DesignPattern\\DesignPattern.csproj": {}
   },
   "projects": {
-    "c:\\Users\\Windows10\\OneDrive\\เอกสาร\\COS4311 Pattern\\DesignPattern\\DesignPattern.csproj": {
+    "G:\\COS4311 Pattern\\DesignPattern\\DesignPattern.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Users\\Windows10\\OneDrive\\เอกสาร\\COS4311 Pattern\\DesignPattern\\DesignPattern.csproj",
+        "projectUniqueName": "G:\\COS4311 Pattern\\DesignPattern\\DesignPattern.csproj",
         "projectName": "DesignPattern",
-        "projectPath": "c:\\Users\\Windows10\\OneDrive\\เอกสาร\\COS4311 Pattern\\DesignPattern\\DesignPattern.csproj",
+        "projectPath": "G:\\COS4311 Pattern\\DesignPattern\\DesignPattern.csproj",
         "packagesPath": "C:\\Users\\Windows10\\.nuget\\packages\\",
-        "outputPath": "c:\\Users\\Windows10\\OneDrive\\เอกสาร\\COS4311 Pattern\\DesignPattern\\obj\\",
+        "outputPath": "G:\\COS4311 Pattern\\DesignPattern\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Windows10\\AppData\\Roaming\\NuGet\\NuGet.Config"
