@@ -66,7 +66,7 @@ class Soccer : Sneaker
     }
 }
 
-abstract class ActiveSneaker
+abstract class CreateSneaker
 {   
     public string play(float a, bool b)
     {
@@ -80,7 +80,7 @@ abstract class ActiveSneaker
     public abstract Sneaker getSneaker(float a, bool b);
 }
 
-class ActiveRunning : ActiveSneaker
+class CreateRunning : CreateSneaker
 {
     public override Sneaker getSneaker(float a, bool b)
     {
@@ -88,7 +88,7 @@ class ActiveRunning : ActiveSneaker
     }
 }
 
-class ActiveCasual : ActiveSneaker
+class CreateCasual : CreateSneaker
 {
     public override Sneaker getSneaker(float a, bool b)
     {
@@ -96,7 +96,7 @@ class ActiveCasual : ActiveSneaker
     }
 }
 
-class ActiveSoccer : ActiveSneaker
+class CreateSoccer : CreateSneaker
 {
     public override Sneaker getSneaker(float a, bool b)
     {
@@ -106,20 +106,20 @@ class ActiveSoccer : ActiveSneaker
 
 class Factory
 {
-    static void client(ActiveSneaker obj1, float a, bool b)
+    static void client(CreateSneaker obj1, float a, bool b)
     {
         Console.WriteLine(obj1.play(a,b));
     }
 
     public static void run()
     {
-        ActiveSneaker sneaker1 = new ActiveRunning();
+        CreateSneaker sneaker1 = new CreateRunning();
         client(sneaker1,41,true);
 
-        ActiveSneaker sneaker2 = new ActiveCasual();
+        CreateSneaker sneaker2 = new CreateCasual();
         client(sneaker2,38,false);
 
-        ActiveSneaker sneaker3 = new ActiveSoccer();
+        CreateSneaker sneaker3 = new CreateSoccer();
         client(sneaker3,43,true);
     }
 }
