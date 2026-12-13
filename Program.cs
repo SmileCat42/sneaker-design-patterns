@@ -4,7 +4,8 @@ using FactoryMethodPattern;
 class Program{
     static void Main(string[] args)
     {
-        Factory.run();
+        //Factory.run();
         //AbstractFactory.run();
+        Builder.run();
     }
 }
