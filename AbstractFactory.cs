@@ -168,77 +168,56 @@ class NewBalanceSoccer : Soccer
 
 interface SneakerFactory
 {
-    Running createRunning();
-    Casual createCasual();
-    Soccer createSoccer();
+    Running createRunning(float a, bool b);
+    Casual createCasual(float a, bool b);
+    Soccer createSoccer(float a, bool b);
 }
 
 class AdidasFactory : SneakerFactory
 {
-    float size;
-    bool gender;
-    public AdidasFactory(float a, bool b)
+    public Running createRunning(float a, bool b)
     {
-        this.size = a;
-        this.gender = b;
+        return new AdidasRunning(a,b);
     }
-    public Running createRunning()
+    public Casual createCasual(float a, bool b)
     {
-        return new AdidasRunning(size,gender);
+        return new AdidasCasual(a,b);
     }
-    public Casual createCasual()
+    public Soccer createSoccer(float a, bool b)
     {
-        return new AdidasCasual(size,gender);
-    }
-    public Soccer createSoccer()
-    {
-        return new AdidasSoccer(size,gender);
+        return new AdidasSoccer(a,b);
     }
 }
 
 class NikeFactory : SneakerFactory
 {
-    float size;
-    bool gender;
-    public NikeFactory(float a, bool b)
+    public Running createRunning(float a, bool b)
     {
-        this.size = a;
-        this.gender = b;
+        return new NikeRunning(a,b);
     }
-    public Running createRunning()
+    public Casual createCasual(float a, bool b)
     {
-        return new NikeRunning(size,gender);
+        return new NikeCasual(a,b);
     }
-    public Casual createCasual()
+    public Soccer createSoccer(float a, bool b)
     {
-        return new NikeCasual(size,gender);
-    }
-    public Soccer createSoccer()
-    {
-        return new NikeSoccer(size,gender);
+        return new NikeSoccer(a,b);
     }
 }
 
 class NewBalanceFactory : SneakerFactory
 {
-    float size;
-    bool gender;
-    public NewBalanceFactory(float a, bool b)
+    public Running createRunning(float a, bool b)
     {
-        this.size = a;
-        this.gender = b;
+        return new NewBalanceRunning(a,b);
     }
-    public Running createRunning()
+    public Casual createCasual(float a, bool b)
     {
-        return new NewBalanceRunning(size,gender);
+        return new NewBalanceCasual(a,b);
     }
-    public Casual createCasual()
+    public Soccer createSoccer(float a, bool b)
     {
-        return new NewBalanceCasual(size,gender);
-    }
-    public Soccer createSoccer()
-    {
-        return new NewBalanceSoccer(size,gender);
+        return new NewBalanceSoccer(a,b);
     }
 }
 
@@ -253,11 +232,11 @@ class Client
         this.factory = factory;
     }
 
-    public void Process()
+    public void Process(float a, bool b)
     {
-        Running sneaker1 = factory.createRunning();
-        Casual sneaker2 = factory.createCasual();
-        Soccer sneaker3 = factory.createSoccer();
+        Running sneaker1 = factory.createRunning(a,b);
+        Casual sneaker2 = factory.createCasual(a,b);
+        Soccer sneaker3 = factory.createSoccer(a,b);
 
         Console.WriteLine("\nRunning Process..."
             + sneaker1.detail() + "\n3. " + sneaker1.run());
@@ -275,10 +254,10 @@ class AbstractFactory
     static public void run()
     {
         Client client = new Client(
-            new AdidasFactory(39, false)
+            new AdidasFactory()
         );
 
-        client.Process();
+        client.Process(39,true);
     }
 }
 }

@@ -1,4 +1,5 @@
-
+namespace Builder
+{
 public class Sneaker
 {   
     public string Type { get; set; } = "";
@@ -296,4 +297,5 @@ class Builder
         Console.WriteLine("=== Soccer Sneaker ===");
         soccer.ShowDetails();
     }
+}
 }

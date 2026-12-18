@@ -9,10 +9,10 @@ using System;
     float size;
     bool gender;
 
-    public Sneaker(float a, bool b)
+    public Sneaker(float size, bool gender)
     {
-        this.size =a;
-        this.gender=b;
+        this.size =size;
+        this.gender=gender;
 
     }
     public float getSize()
@@ -30,85 +30,91 @@ using System;
             return "Female";
         }
     }
-    public abstract string wear();
+    public abstract string activity();
 }
 
 class Running : Sneaker
 {
-    public Running(float a, bool b) : base(a, b)
+    public string type;
+    public Running(float size, bool gender) : base(size, gender)
+        {
+            type = "Running Sneaker";
+        }
+    public override string activity()
     {
-    }
-    public override string wear()
-    {
-        return "Wear Running Sneaker";
+        return type + "and Go to run!";
     }
 }
 
 class Casual : Sneaker
 {
-    public Casual(float a, bool b) : base(a, b)
+    public string type;
+    public Casual(float size, bool gender) : base(size, gender)
+        {
+            type = "Casual Sneaker";
+        }
+    public override string activity()
     {
-    }
-    public override string wear()
-    {
-        return "Wear Casual Sneaker";
+        return type + "and Go to outside";
     }
 }
 
 class Soccer : Sneaker
 {
-    public Soccer(float a, bool b) : base(a, b)
+    public string type;
+    public Soccer(float size, bool gender) : base(size, gender)
+        {
+            type = "Soccer Shoe";
+        }
+    public override string activity()
     {
-    }
-    public override string wear()
-    {
-        return "Wear Soccer Shoe";
+        return type + "and Go to play football!";
     }
 }
 
 abstract class CreateSneaker
 {   
-    public string play(float a, bool b)
+    public string play(float size, bool gender)
     {
-        Sneaker sneaker = getSneaker(a,b);
+        Sneaker sneaker = getSneaker(size,gender);
         string result = "Process sneaker.....\n";
         result += "1. Size: "+ sneaker.getSize() + " US, For " + sneaker.getGender() + "\n";
-        result += "2. "+ sneaker.wear() + "\n";
+        result += "2. Wear "+ sneaker.activity() + "\n";
         result += "3. Complete!\n";
         return result;
     }
-    public abstract Sneaker getSneaker(float a, bool b);
+    public abstract Sneaker getSneaker(float size, bool gender);
 }
 
 class CreateRunning : CreateSneaker
 {
-    public override Sneaker getSneaker(float a, bool b)
+    public override Sneaker getSneaker(float size, bool gender)
     {
-        return new Running(a,b);
+        return new Running(size,gender);
     }
 }
 
 class CreateCasual : CreateSneaker
 {
-    public override Sneaker getSneaker(float a, bool b)
+    public override Sneaker getSneaker(float size, bool gender)
     {
-        return new Casual(a,b);
+        return new Casual(size,gender);
     }
 }
 
 class CreateSoccer : CreateSneaker
 {
-    public override Sneaker getSneaker(float a, bool b)
+    public override Sneaker getSneaker(float size, bool gender)
     {
-        return new Soccer(a,b);
+        return new Soccer(size,gender);
     }
 }
 
 class Factory
 {
-    static void client(CreateSneaker obj1, float a, bool b)
+    static void client(CreateSneaker obj1, float size, bool gender)
     {
-        Console.WriteLine(obj1.play(a,b));
+        Console.WriteLine(obj1.play(size,gender));
     }
 
     public static void run()
