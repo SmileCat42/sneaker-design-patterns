@@ -1,4 +1,4 @@
-namespace Builder
+namespace BuilderPattern
 {
 public class Sneaker
 {   

@@ -28,19 +28,19 @@ abstract class Sneaker
     public virtual string detail(){
         string result = "";
         result += "\n1. Sneaker size "+getSize()+" US, "+getGender();
-        result += "\n2. "+wear();
+        result += "\n2. "+activity();
         return result;
     }
-    public abstract string wear();
+    public abstract string activity();
 }
 
 class Running : Sneaker
 {
     public Running(float a, bool b): base(a,b){
     }
-    public override string wear()
+    public override string activity()
     {
-        return "Wear Running Sneaker";
+        return "Activity Running Sneaker";
     }
     public string run()
     {
@@ -52,9 +52,9 @@ class Casual : Sneaker
 {
     public Casual(float a, bool b): base(a,b){
     }
-    public override string wear()
+    public override string activity()
     {
-        return "Wear Casual Sneaker";
+        return "Activity Casual Sneaker";
     }
     public string walk()
     {
@@ -66,9 +66,9 @@ class Soccer : Sneaker
 {
     public Soccer(float a, bool b): base(a,b){
     }
-    public override string wear()
+    public override string activity()
     {
-        return "Wear Soccer Shoe";
+        return "Activity Soccer Shoe";
     }
     public string playFootball()
     {
@@ -80,9 +80,9 @@ class AdidasRunning : Running
 {
     public AdidasRunning(float a, bool b): base(a,b){
     }
-    public override string wear()
+    public override string activity()
     {
-        return "Wear Adidas Running Sneaker";
+        return "Activity Adidas Running Sneaker";
     }
 }
 
@@ -90,9 +90,9 @@ class NikeRunning : Running
 {
     public NikeRunning(float a, bool b): base(a,b){
     }
-    public override string wear()
+    public override string activity()
     {
-        return "Wear Nike Running Sneaker";
+        return "Activity Nike Running Sneaker";
     }
 }
 
@@ -100,9 +100,9 @@ class NewBalanceRunning : Running
 {
     public NewBalanceRunning(float a, bool b): base(a,b){
     }
-    public override string wear()
+    public override string activity()
     {
-        return "Wear New Balance Running Sneaker";
+        return "Activity New Balance Running Sneaker";
     }
 }
 
@@ -110,9 +110,9 @@ class AdidasCasual : Casual
 {
     public AdidasCasual(float a, bool b): base(a,b){
     }
-    public override string wear()
+    public override string activity()
     {
-        return "Wear Adidas Casual Sneaker";
+        return "Activity Adidas Casual Sneaker";
     }
 }
 
@@ -120,9 +120,9 @@ class NikeCasual : Casual
 {
     public NikeCasual(float a, bool b): base(a,b){
     }
-    public override string wear()
+    public override string activity()
     {
-        return "Wear Nike Casual Sneaker";
+        return "Activity Nike Casual Sneaker";
     }
 }
 
@@ -130,9 +130,9 @@ class NewBalanceCasual : Casual
 {
     public NewBalanceCasual(float a, bool b): base(a,b){
     }
-    public override string wear()
+    public override string activity()
     {
-        return "Wear New Balance Casual Sneaker";
+        return "Activity New Balance Casual Sneaker";
     }
 }
 
@@ -140,9 +140,9 @@ class AdidasSoccer : Soccer
 {
     public AdidasSoccer(float a, bool b): base(a,b){
     }
-    public override string wear()
+    public override string activity()
     {
-        return "Wear Adidas Soccer Shoe";
+        return "Activity Adidas Soccer Shoe";
     }
 }
 
@@ -150,9 +150,9 @@ class NikeSoccer : Soccer
 {
     public NikeSoccer(float a, bool b): base(a,b){
     }
-    public override string wear()
+    public override string activity()
     {
-        return "Wear Nike Soccer Shoe";
+        return "Activity Nike Soccer Shoe";
     }
 }
 
@@ -160,9 +160,9 @@ class NewBalanceSoccer : Soccer
 {
     public NewBalanceSoccer(float a, bool b): base(a,b){
     }
-    public override string wear()
+    public override string activity()
     {
-        return "Wear New Balance Soccer Shoe";
+        return "Activity New Balance Soccer Shoe";
     }
 }
 

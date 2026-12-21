@@ -8,7 +8,7 @@
     "net11.0": []
   },
   "packageFolders": {
-    "C:\\Users\\Windows10\\.nuget\\packages\\": {}
+    "G:\\Development\\NuGet": {}
   },
   "project": {
     "version": "1.0.0",
@@ -16,7 +16,7 @@
       "projectUniqueName": "G:\\COS4311 Pattern\\DesignPattern\\DesignPattern.csproj",
       "projectName": "DesignPattern",
       "projectPath": "G:\\COS4311 Pattern\\DesignPattern\\DesignPattern.csproj",
-      "packagesPath": "C:\\Users\\Windows10\\.nuget\\packages\\",
+      "packagesPath": "G:\\Development\\NuGet",
       "outputPath": "G:\\COS4311 Pattern\\DesignPattern\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
@@ -67,7 +67,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "G:\\Development\\DotNet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.Extensions.Caching.Abstractions": "(,11.0.32767]",
