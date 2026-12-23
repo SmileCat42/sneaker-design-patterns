@@ -47,7 +47,9 @@ public abstract class SneakerBuilder
 
     public void Reset()
     {
+        string temp=sneaker.Type;
         sneaker = new Sneaker();
+        sneaker.Type=temp;
     }
 
     public abstract void setSize(float a);
@@ -58,11 +60,6 @@ public abstract class SneakerBuilder
     public abstract void SetColor(string color);
     public abstract void SetMaterial(string material);
     public abstract void AddCushioning();
-
-    public Sneaker GetSneaker()
-    {
-        return sneaker;
-    }
 }
 
 
@@ -74,17 +71,17 @@ public class RunningSneakerBuilder : SneakerBuilder
         sneaker.Type = "Running";
     }
 
-    public override void setSize(float a)
+    public override void setSize(float size)
     {
-        sneaker.Size = a;
+        sneaker.Size = size;
     }
-    public override void setGender(bool a)
+    public override void setGender(bool gender)
     {
-        sneaker.Gender = a;
+        sneaker.Gender = gender;
     }
     public override void BuildSole()
     {
-        sneaker.Sole = "Lightweight Running Sole";
+        sneaker.Sole = "LightFoam Running Sole";
     }
 
     public override void BuildUpper()
@@ -111,6 +108,10 @@ public class RunningSneakerBuilder : SneakerBuilder
     {
         sneaker.Cushioning = "High Cushioning";
     }
+    public Sneaker GetSneaker()
+    {
+        return sneaker;
+    }
 }
 
 
@@ -121,13 +122,13 @@ public class CasualSneakerBuilder : SneakerBuilder
         Reset();
         sneaker.Type = "Casual";
     }
-    public override void setSize(float a)
+    public override void setSize(float size)
     {
-        sneaker.Size = a;
+        sneaker.Size = size;
     }
-    public override void setGender(bool a)
+    public override void setGender(bool gender)
     {
-        sneaker.Gender = a;
+        sneaker.Gender = gender;
     }
     public override void BuildSole()
     {
@@ -158,6 +159,10 @@ public class CasualSneakerBuilder : SneakerBuilder
     {
         sneaker.Cushioning = "Medium Cushioning";
     }
+    public Sneaker GetSneaker()
+    {
+        return sneaker;
+    }
 }
 
 
@@ -170,13 +175,13 @@ public class SoccerSneakerBuilder : SneakerBuilder
         sneaker.Type = "Soccer";
     }
 
-    public override void setSize(float a)
+    public override void setSize(float size)
     {
-        sneaker.Size = a;
+        sneaker.Size = size;
     }
-    public override void setGender(bool a)
+    public override void setGender(bool gender)
     {
-        sneaker.Gender = a;
+        sneaker.Gender = gender;
     }
     public override void BuildSole()
     {
@@ -207,12 +212,16 @@ public class SoccerSneakerBuilder : SneakerBuilder
     {
         sneaker.Cushioning = "Light Cushioning";
     }
+    public Sneaker GetSneaker()
+    {
+        return sneaker;
+    }
 }
 
 
 public class SneakerDirector
 {
-    public Sneaker BuildRunningSneaker(SneakerBuilder builder, float size, bool gender)
+    public Sneaker BuildRunningSneaker(RunningSneakerBuilder builder, float size, bool gender)
     {
         builder.Reset();
 
@@ -228,7 +237,7 @@ public class SneakerDirector
         return builder.GetSneaker();
     }
 
-    public Sneaker BuildCasualSneaker(SneakerBuilder builder, float size, bool gender)
+    public Sneaker BuildCasualSneaker(CasualSneakerBuilder  builder, float size, bool gender)
     {
         builder.Reset();
 
@@ -244,7 +253,7 @@ public class SneakerDirector
         return builder.GetSneaker();
     }
 
-    public Sneaker BuildSoccerSneaker(SneakerBuilder builder, float size, bool gender)
+    public Sneaker BuildSoccerSneaker(SoccerSneakerBuilder  builder, float size, bool gender)
     {
         builder.Reset();
 
@@ -269,7 +278,7 @@ class Builder
         SneakerDirector director = new SneakerDirector();
 
         // Create Running Sneaker
-        SneakerBuilder runningBuilder =
+        RunningSneakerBuilder runningBuilder =
             new RunningSneakerBuilder();
 
         Sneaker running = director.BuildRunningSneaker(runningBuilder,42,true);
@@ -279,7 +288,7 @@ class Builder
 
 
         // Create Casual Sneaker
-        SneakerBuilder casualBuilder =
+        CasualSneakerBuilder casualBuilder =
             new CasualSneakerBuilder();
 
         Sneaker casual = director.BuildCasualSneaker(casualBuilder,37,false);
@@ -289,7 +298,7 @@ class Builder
 
 
         // Create Soccer Sneaker
-        SneakerBuilder soccerBuilder =
+        SoccerSneakerBuilder soccerBuilder =
             new SoccerSneakerBuilder();
 
         Sneaker soccer = director.BuildSoccerSneaker(soccerBuilder,44,true);

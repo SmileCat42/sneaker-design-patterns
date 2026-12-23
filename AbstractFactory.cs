@@ -299,8 +299,8 @@ namespace AbstractFactoryPattern
         }
     }
 
-class Program{
-    static void Main(string[] args)
+class AbstractFactory{
+    static void run()
         {
             Client client = new Client(
                 new AdidasFactory()
