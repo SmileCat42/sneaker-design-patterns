@@ -52,14 +52,14 @@ public abstract class SneakerBuilder
         sneaker.Type=temp;
     }
 
-    public abstract void setSize(float a);
-    public abstract void setGender(bool b);
-    public abstract void BuildSole();
-    public abstract void BuildUpper();
-    public abstract void BuildLaces();
+    public abstract void setSize(float size);
+    public abstract void setGender(bool gender);
+    public abstract void BuildSole(string sole);
+    public abstract void BuildUpper(string upper);
+    public abstract void BuildLaces(string lace);
     public abstract void SetColor(string color);
     public abstract void SetMaterial(string material);
-    public abstract void AddCushioning();
+    public abstract void AddCushioning(string cushion);
 }
 
 
@@ -79,19 +79,19 @@ public class RunningSneakerBuilder : SneakerBuilder
     {
         sneaker.Gender = gender;
     }
-    public override void BuildSole()
+    public override void BuildSole(string sole)
     {
-        sneaker.Sole = "LightFoam Running Sole";
+        sneaker.Sole = sole + " Sole";
     }
 
-    public override void BuildUpper()
+    public override void BuildUpper(string upper)
     {
-        sneaker.Upper = "Breathable Mesh Upper";
+        sneaker.Upper = upper + " Upper";
     }
 
-    public override void BuildLaces()
+    public override void BuildLaces(string lace)
     {
-        sneaker.Laces = "Secure Running Laces";
+        sneaker.Laces = lace + " Laces";
     }
 
     public override void SetColor(string color)
@@ -104,9 +104,9 @@ public class RunningSneakerBuilder : SneakerBuilder
         sneaker.Material = material;
     }
 
-    public override void AddCushioning()
+    public override void AddCushioning(string cushion)
     {
-        sneaker.Cushioning = "High Cushioning";
+        sneaker.Cushioning = cushion + " Cushioning";
     }
     public Sneaker GetSneaker()
     {
@@ -130,19 +130,19 @@ public class CasualSneakerBuilder : SneakerBuilder
     {
         sneaker.Gender = gender;
     }
-    public override void BuildSole()
+    public override void BuildSole(string sole)
     {
-        sneaker.Sole = "Flat Rubber Sole";
+        sneaker.Sole = sole + " Sole";
     }
 
-    public override void BuildUpper()
+    public override void BuildUpper(string upper)
     {
-        sneaker.Upper = "Classic Leather Upper";
+        sneaker.Upper = upper + " Upper";
     }
 
-    public override void BuildLaces()
+    public override void BuildLaces(string lace)
     {
-        sneaker.Laces = "Standard Laces";
+        sneaker.Laces = lace + " Laces";
     }
 
     public override void SetColor(string color)
@@ -155,9 +155,9 @@ public class CasualSneakerBuilder : SneakerBuilder
         sneaker.Material = material;
     }
 
-    public override void AddCushioning()
+    public override void AddCushioning(string cushion)
     {
-        sneaker.Cushioning = "Medium Cushioning";
+        sneaker.Cushioning = cushion + " Cushioning";
     }
     public Sneaker GetSneaker()
     {
@@ -183,19 +183,19 @@ public class SoccerSneakerBuilder : SneakerBuilder
     {
         sneaker.Gender = gender;
     }
-    public override void BuildSole()
+    public override void BuildSole(string sole)
     {
-        sneaker.Sole = "Studded Outsole";
+        sneaker.Sole = sole + " Outsole";
     }
 
-    public override void BuildUpper()
+    public override void BuildUpper(string upper)
     {
-        sneaker.Upper = "Ball Control Upper";
+        sneaker.Upper =  upper + " Upper";
     }
 
-    public override void BuildLaces()
+    public override void BuildLaces(string lace)
     {
-        sneaker.Laces = "Tight Fit Laces";
+        sneaker.Laces = lace + " Laces";
     }
 
     public override void SetColor(string color)
@@ -208,9 +208,9 @@ public class SoccerSneakerBuilder : SneakerBuilder
         sneaker.Material = material;
     }
 
-    public override void AddCushioning()
+    public override void AddCushioning(string cushion)
     {
-        sneaker.Cushioning = "Light Cushioning";
+        sneaker.Cushioning = cushion + " Cushioning";
     }
     public Sneaker GetSneaker()
     {
@@ -227,12 +227,12 @@ public class SneakerDirector
 
         builder.setSize(size);
         builder.setGender(gender);
-        builder.BuildSole();
-        builder.BuildUpper();
-        builder.BuildLaces();
+        builder.BuildSole("LightFoam Running");
+        builder.BuildUpper("Breathable Mesh");
+        builder.BuildLaces("Secure Running");
         builder.SetColor("Blue");
         builder.SetMaterial("Mesh");
-        builder.AddCushioning();
+        builder.AddCushioning("High");
 
         return builder.GetSneaker();
     }
@@ -243,12 +243,12 @@ public class SneakerDirector
 
         builder.setSize(size);
         builder.setGender(gender);
-        builder.BuildSole();
-        builder.BuildUpper();
-        builder.BuildLaces();
+        builder.BuildSole("Standard");
+        builder.BuildUpper("Classic Leather");
+        builder.BuildLaces("Standard");
         builder.SetColor("White");
         builder.SetMaterial("Leather");
-        builder.AddCushioning();
+        builder.AddCushioning("Medium");
 
         return builder.GetSneaker();
     }
@@ -259,12 +259,12 @@ public class SneakerDirector
 
         builder.setSize(size);
         builder.setGender(gender);
-        builder.BuildSole();
-        builder.BuildUpper();
-        builder.BuildLaces();
+        builder.BuildSole("Studded");
+        builder.BuildUpper("Ball Control");
+        builder.BuildLaces("Tight Fit");
         builder.SetColor("Black");
         builder.SetMaterial("Synthetic");
-        builder.AddCushioning();
+        builder.AddCushioning("Light");
 
         return builder.GetSneaker();
     }

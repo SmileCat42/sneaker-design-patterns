@@ -30,7 +30,7 @@ namespace AbstractFactoryPattern
         {
             string result = "";
             result += "\n1. Sneaker size " + getSize() + " US, " + getGender();
-            result += "\n2. Wear " + activity();
+            result +=  activity();
             return result;
         }
         public abstract string activity();
@@ -45,8 +45,12 @@ namespace AbstractFactoryPattern
         }
         public override string activity()
         {
-            return type + " and Go to run!";
+            string result = "\n2. Wear ";
+            result += type + " and Go to run!";
+            result += "\n3. " + calculateDistance(10, 2);
+            return result;
         }
+
         public string calculateDistance(float speed, float time)
         {
             float distance = speed * time;
@@ -63,7 +67,10 @@ namespace AbstractFactoryPattern
         }
         public override string activity()
         {
-            return type + "and go to outside...";
+            string result = "\n2. Wear ";
+            result += type + " and Go to outside!";
+            result += "\n3. " + matchingColors("red");
+            return result;
         }
         public string matchingColors(string color)
         {
@@ -99,7 +106,10 @@ namespace AbstractFactoryPattern
         }
         public override string activity()
         {
-            return type + "and go to play football!";
+            string result = "\n2. Wear ";
+            result += type + " and Go to play football!";
+            result += "\n3. Goal rate: " + calculateGoalRate(7, 10);
+            return result;
         }
         public float calculateGoalRate(int goals, int matches)
         {
@@ -116,7 +126,10 @@ namespace AbstractFactoryPattern
         }
         public override string activity()
         {
-            return type + " and go to run!";
+            string result = "\n2. Wear ";
+            result += type + " and Go to outside!";
+            result += "\n3. Goal rate: " + calculateDistance(10,2);
+            return result;
         }
     }
 
@@ -128,7 +141,10 @@ namespace AbstractFactoryPattern
         }
         public override string activity()
         {
-            return type + " and go to run!";
+            string result = "\n2. Wear ";
+            result += type + " and Go to outside!";
+            result += "\n3. Goal rate: " + calculateDistance(10,2);
+            return result;
         }
     }
 
@@ -140,7 +156,10 @@ namespace AbstractFactoryPattern
         }
         public override string activity()
         {
-            return type + " and go to run!";
+            string result = "\n2. Wear ";
+            result += type + " and Go to outside!";
+            result += "\n3. Goal rate: " + calculateDistance(10,2);
+            return result;
         }
     }
 
@@ -152,7 +171,10 @@ namespace AbstractFactoryPattern
         }
         public override string activity()
         {
-            return type + " and go to outside";
+            string result = "\n2. Wear ";
+            result += type + " and Go to outside!";
+            result += "\n3. Goal rate: " + matchingColors("blue");
+            return result;
         }
     }
 
@@ -164,7 +186,10 @@ namespace AbstractFactoryPattern
         }
         public override string activity()
         {
-            return type + " and go to outside";
+            string result = "\n2. Wear ";
+            result += type + " and Go to outside!";
+            result += "\n3. Goal rate: " + matchingColors("white");
+            return result;
         }
     }
 
@@ -176,7 +201,10 @@ namespace AbstractFactoryPattern
         }
         public override string activity()
         {
-            return type + " and go to outside";
+            string result = "\n2. Wear ";
+            result += type + " and Go to outside!";
+            result += "\n3. Goal rate: " + matchingColors("red");
+            return result;
         }
     }
 
@@ -188,7 +216,10 @@ namespace AbstractFactoryPattern
         }
         public override string activity()
         {
-            return type + " and go to play football!";
+            string result = "\n2. Wear ";
+            result += type + " and Go to play football!";
+            result += "\n3. Goal rate: " + calculateGoalRate(7, 10);
+            return result;
         }
     }
 
@@ -200,7 +231,10 @@ namespace AbstractFactoryPattern
         }
         public override string activity()
         {
-            return type + " and go to play football!";
+            string result = "\n2. Wear ";
+            result += type + " and Go to play football!";
+            result += "\n3. Goal rate: " + calculateGoalRate(7, 10);
+            return result;
         }
     }
 
@@ -212,7 +246,10 @@ namespace AbstractFactoryPattern
         }
         public override string activity()
         {
-            return type + " and go to play football!";
+            string result = "\n2. Wear ";
+            result += type + " and Go to play football!";
+            result += "\n3. Goal rate: " + calculateGoalRate(7, 10);
+            return result;
         }
     }
 
@@ -289,24 +326,36 @@ namespace AbstractFactoryPattern
             Soccer sneaker3 = factory.createSoccer(size, gender);
 
             Console.WriteLine("\nRunning Process..."
-                + sneaker1.detail() + "\n3. " + sneaker1.calculateDistance(10, 2));
+                + sneaker1.detail());
 
             Console.WriteLine("\nCasual Process..."
-                + sneaker2.detail() + "\n3. " + sneaker2.matchingColors("red"));
+                + sneaker2.detail());
 
             Console.WriteLine("\nSoccer Process..."
-                + sneaker3.detail() + "\n3. Goal Rate: " + sneaker3.calculateGoalRate(7, 10) + "%");
+                + sneaker3.detail());
         }
     }
 
-class AbstractFactory{
-    static void run()
+class Program{
+    static void Main(string[] args)
         {
             Client client = new Client(
                 new AdidasFactory()
             );
 
             client.Process(40, true);
+            
+            Client client2 = new Client(
+                new NikeFactory()
+            );
+
+            client2.Process(38, false);
+            
+            Client client3 = new Client(
+                new NewBalanceFactory()
+            );
+
+            client3.Process(42, true);
         }
     }
 }
