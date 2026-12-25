@@ -60,6 +60,10 @@ public abstract class SneakerBuilder
     public abstract void SetColor(string color);
     public abstract void SetMaterial(string material);
     public abstract void AddCushioning(string cushion);
+    public Sneaker GetSneaker()
+    {
+        return sneaker;
+    }
 }
 
 
@@ -108,10 +112,6 @@ public class RunningSneakerBuilder : SneakerBuilder
     {
         sneaker.Cushioning = cushion + " Cushioning";
     }
-    public Sneaker GetSneaker()
-    {
-        return sneaker;
-    }
 }
 
 
@@ -158,10 +158,6 @@ public class CasualSneakerBuilder : SneakerBuilder
     public override void AddCushioning(string cushion)
     {
         sneaker.Cushioning = cushion + " Cushioning";
-    }
-    public Sneaker GetSneaker()
-    {
-        return sneaker;
     }
 }
 
@@ -212,61 +208,72 @@ public class SoccerSneakerBuilder : SneakerBuilder
     {
         sneaker.Cushioning = cushion + " Cushioning";
     }
-    public Sneaker GetSneaker()
-    {
-        return sneaker;
-    }
 }
 
 
 public class SneakerDirector
 {
-    public Sneaker BuildRunningSneaker(RunningSneakerBuilder builder, float size, bool gender)
+    public Sneaker BuildRunningSneaker(RunningSneakerBuilder running, float size, bool gender)
     {
-        builder.Reset();
+        running.Reset();
 
-        builder.setSize(size);
-        builder.setGender(gender);
-        builder.BuildSole("LightFoam Running");
-        builder.BuildUpper("Breathable Mesh");
-        builder.BuildLaces("Secure Running");
-        builder.SetColor("Blue");
-        builder.SetMaterial("Mesh");
-        builder.AddCushioning("High");
+        running.setSize(size);
+        running.setGender(gender);
+        running.BuildSole("LightFoam Running");
+        running.BuildUpper("Breathable Mesh");
+        running.BuildLaces("Secure Running");
+        running.SetColor("Blue");
+        running.SetMaterial("Mesh");
+        running.AddCushioning("High");
 
-        return builder.GetSneaker();
+        return running.GetSneaker();
     }
 
-    public Sneaker BuildCasualSneaker(CasualSneakerBuilder  builder, float size, bool gender)
+    public Sneaker BuildRunningNewStyle(RunningSneakerBuilder running, float size, bool gender)
     {
-        builder.Reset();
+        running.Reset();
 
-        builder.setSize(size);
-        builder.setGender(gender);
-        builder.BuildSole("Standard");
-        builder.BuildUpper("Classic Leather");
-        builder.BuildLaces("Standard");
-        builder.SetColor("White");
-        builder.SetMaterial("Leather");
-        builder.AddCushioning("Medium");
+        running.setSize(size);
+        running.setGender(gender);
+        running.BuildSole("EVA Foam");
+        running.BuildUpper("Breathable");
+        running.SetColor("Blue");
+        running.SetMaterial("Knit Mesh");
+        running.AddCushioning("Medium");
 
-        return builder.GetSneaker();
+        return running.GetSneaker();
     }
 
-    public Sneaker BuildSoccerSneaker(SoccerSneakerBuilder  builder, float size, bool gender)
+    public Sneaker BuildCasualSneaker(CasualSneakerBuilder  casual, float size, bool gender)
     {
-        builder.Reset();
+        casual.Reset();
 
-        builder.setSize(size);
-        builder.setGender(gender);
-        builder.BuildSole("Studded");
-        builder.BuildUpper("Ball Control");
-        builder.BuildLaces("Tight Fit");
-        builder.SetColor("Black");
-        builder.SetMaterial("Synthetic");
-        builder.AddCushioning("Light");
+        casual.setSize(size);
+        casual.setGender(gender);
+        casual.BuildSole("Standard");
+        casual.BuildUpper("Classic Leather");
+        casual.BuildLaces("Standard");
+        casual.SetColor("White");
+        casual.SetMaterial("Leather");
+        casual.AddCushioning("Medium");
 
-        return builder.GetSneaker();
+        return casual.GetSneaker();
+    }
+
+    public Sneaker BuildSoccerSneaker(SoccerSneakerBuilder  soccer, float size, bool gender)
+    {
+        soccer.Reset();
+
+        soccer.setSize(size);
+        soccer.setGender(gender);
+        soccer.BuildSole("Studded");
+        soccer.BuildUpper("Ball Control");
+        soccer.BuildLaces("Tight Fit");
+        soccer.SetColor("Black");
+        soccer.SetMaterial("Synthetic");
+        soccer.AddCushioning("Light");
+
+        return soccer.GetSneaker();
     }
 }
 
