@@ -6,7 +6,6 @@ using System.Collections.Generic;
 
 public abstract class Sneaker
 {   
-    public string type;
     public string model { get; set; } = "";
     public float size { get; set; }
     public bool gender { get; set; } = true;
@@ -22,7 +21,7 @@ public abstract class Sneaker
     {
         Console.WriteLine($"Model    : {model}");
         Console.WriteLine($"Size     : {size}");
-        Console.WriteLine($"For      : {(gender ? "male" : "female")}");
+        Console.WriteLine($"For      : {(gender ? "Male" : "Female")}");
         Console.WriteLine($"Sole     : {sole}");
         Console.WriteLine($"Upper    : {upper}");
         Console.WriteLine($"Lace     : {laces}");
@@ -69,7 +68,7 @@ class Casual : Sneaker
 
 class Soccer : Sneaker
 {
-    public override Soccer Clone()
+    public override Sneaker Clone()
 {
     return new Soccer
     {
@@ -91,15 +90,12 @@ public class RunningBuilder
 
     public void Reset()
     {
-        string temp=running.type;
         running = new Running();
-        running.type=temp;
     }
 
     public RunningBuilder()
     {
         Reset();
-        running.type = "Running";
     }
 
     public void setModel(string model)
@@ -161,27 +157,42 @@ public class SneakerCollection
     }
 }
 
+
+
 class Program{
+
+    static public RunningBuilder SN001Director()
+        {
+            RunningBuilder original = new RunningBuilder();
+            original.setSize(39);
+            original.setGender(false);
+            original.setModel("SN001");
+            original.BuildSole("LightFoam Running");
+            original.BuildUpper("Breathable Mesh");
+            original.BuildLaces("Secure Running");
+            original.SetColor("White");
+            return original;
+        }
+    
+    static public Sneaker newCollection(Sneaker clone)
+        {
+            clone.color = "Cream";
+            clone.model = "SN002";
+            return clone;
+        }
     static void Main(string[] args)
     {
         SneakerCollection collection = new SneakerCollection();
-        RunningBuilder builder = new RunningBuilder();
+        RunningBuilder original = SN001Director();
 
-        builder.setSize(39);
-        builder.setGender(false);
-        builder.setModel("SN001");
-        builder.BuildSole("LightFoam Running");
-        builder.BuildUpper("Breathable Mesh");
-        builder.BuildLaces("Secure Running");
-        builder.SetColor("White");
+        collection.AddNew(original.running.model, original.running);
 
-        collection.AddNew(builder.running.model, builder.running);
+        Sneaker clone1 = collection.CloneById("SN001");
+        Sneaker clone2 = collection.CloneById("SN001");
 
-        Sneaker sneaker1 = collection.CloneById("SN001");
-        Sneaker sneaker2 = collection.CloneById("SN001");
+        clone2 = newCollection(clone2);
 
-        sneaker2.color = "Blue";
-        sneaker2.model = "CL005";
+        collection.AddNew(clone2.model, clone2.running);
 
         Console.WriteLine("Original Sneaker:");
         builder.running.ShowDetails();
